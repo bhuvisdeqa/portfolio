@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif-display), ui-serif, Georgia, serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #1a0d14;
+  --color-ink-soft: #26121d;
+  --color-plum: #3b0d24;
+  --color-violet: #9d174d;
+  --color-lilac: #f5b8c8;
+  --color-orange: #d97757;
+  --color-pink: #9d174d;
+  --color-muted: #a89aa0;
+  --color-surface: #faf6f3;
+  --color-mist: #f8f1ea;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  /* Scale the whole rem-based layout up on large displays. */
+  @media (min-width: 1920px) {
+    html {
+      font-size: 112.5%;
+    }
+  }
+  @media (min-width: 2400px) {
+    html {
+      font-size: 125%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    @apply bg-surface text-ink font-sans antialiased;
+  }
+  section[id] {
+    scroll-margin-top: 1.5rem;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-violet;
+  }
+}
+
+@utility text-gradient-accent {
+  background-image: linear-gradient(90deg, var(--color-orange), var(--color-pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-gradient-lilac {
+  background-image: linear-gradient(90deg, #fecdd3, #fff7ed 55%, #fbcfe8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility bg-gradient-cta {
+  background-image: linear-gradient(90deg, #c2410c, #9d174d);
+}
